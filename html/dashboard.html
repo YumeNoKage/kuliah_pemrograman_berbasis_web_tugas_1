@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - SITTA Universitas Terbuka</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body class="dashboard">
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <img src="/assets/logo/logo_ut.png" alt="Logo UT" style="width:50px;height:50px;object-fit:contain;display:block;background:white;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.08);">
+          <!-- <div class="logo-icon">
+          </div> -->
+          <div class="logo-text">SITTA <span>UT</span></div>
+        </div>
+        <nav class="nav-menu">
+          <a href="dashboard.html" class="nav-link">Beranda</a>
+          <a href="#" class="nav-link" onclick="logout()">Keluar</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="dashboard-body">
+    <div class="container">
+      <!-- Greeting Section -->
+      <section class="greeting-section">
+        <div class="greeting-content">
+          <div class="greeting-text">
+            <h2 id="greeting-text">Selamat Pagi,</h2>
+            <p>Selamat datang di Sistem Informasi Pemesanan Bahan Ajar Universitas Terbuka</p>
+          </div>
+          <div class="user-info">
+            <div class="user-avatar" id="user-avatar">R</div>
+            <div class="user-details">
+              <div class="user-name" id="user-name">Rina Wulandari</div>
+              <div class="user-role" id="user-role">UPBJJ-UT - UPBJJ Jakarta</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Stats -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon blue">📚</div>
+          <div class="stat-content">
+            <h3>1,234</h3>
+            <p>Bahan Ajar Tersedia</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon orange">🚚</div>
+          <div class="stat-content">
+            <h3>567</h3>
+            <p>Pengiriman Aktif</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green">✓</div>
+          <div class="stat-content">
+            <h3>890</h3>
+            <p>Transaksi Selesai</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon purple">📊</div>
+          <div class="stat-content">
+            <h3>45</h3>
+            <p>Laporan Bulan Ini</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Menu Grid -->
+      <section class="menu-grid">
+        <!-- Menu 1: Informasi Bahan Ajar -->
+        <div class="menu-card" onclick="window.location.href='stok.html'">
+          <div class="menu-icon">📖</div>
+          <h3 class="menu-title">Informasi Bahan Ajar</h3>
+          <p class="menu-description">Lihat dan kelola stok bahan ajar yang tersedia</p>
+        </div>
+
+        <!-- Menu 2: Tracking Pengiriman -->
+        <div class="menu-card" onclick="window.location.href='tracking.html'">
+          <div class="menu-icon">📦</div>
+          <h3 class="menu-title">Tracking Pengiriman</h3>
+          <p class="menu-description">Lacak status pengiriman bahan ajar</p>
+        </div>
+
+        <!-- Menu 3: Laporan - Monitoring -->
+        <div class="menu-card">
+          <div class="menu-icon">📈</div>
+          <h3 class="menu-title">Laporan</h3>
+          <p class="menu-description">Akses laporan dan statistik</p>
+          <div class="submenu">
+            <a href="#" class="submenu-item">Monitoring Progress DO</a>
+            <a href="#" class="submenu-item">Rekap Bahan Ajar</a>
+          </div>
+        </div>
+
+        <!-- Menu 4: Histori Transaksi -->
+        <div class="menu-card">
+          <div class="menu-icon">🕒</div>
+          <h3 class="menu-title">Histori Transaksi</h3>
+          <p class="menu-description">Lihat riwayat transaksi bahan ajar</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <p>&copy; 2025 SITTA - Universitas Terbuka</p>
+        </div>
+        <div class="footer-links">
+          <a href="#" class="footer-link">Bantuan</a>
+          <a href="#" class="footer-link">Kebijakan Privasi</a>
+          <a href="#" class="footer-link">Ketentuan Layanan</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../js/data.js"></script>
+  <script src="../js/script.js"></script>
+  <script>
+    // Check authentication on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      // For demo purposes, set a default user if not logged in
+      if (!sessionStorage.getItem('currentUser')) {
+        sessionStorage.setItem('currentUser', JSON.stringify(dataPengguna[0]));
+      }
+      displayUserInfo();
+    });
+  </script>
+</body>
+</html>

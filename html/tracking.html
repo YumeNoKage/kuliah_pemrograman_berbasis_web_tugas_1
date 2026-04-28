@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tracking Pengiriman - SITTA Universitas Terbuka</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <div class="logo-icon">UT</div>
+          <div class="logo-text">SITTA <span>UT</span></div>
+        </div>
+        <nav class="nav-menu">
+          <a href="dashboard.html" class="nav-link">Beranda</a>
+          <a href="stok.html" class="nav-link">Stok</a>
+          <a href="#" class="nav-link" onclick="logout()">Keluar</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="dashboard-body">
+    <div class="container">
+      <!-- Page Header -->
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Tracking Pengiriman</h1>
+          <div class="breadcrumb">
+            <a href="dashboard.html">Beranda</a>
+            <span>›</span>
+            <span>Tracking Pengiriman</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search Box -->
+      <div class="search-box">
+        <input 
+          type="text" 
+          id="search-input" 
+          class="search-input" 
+          placeholder="Masukkan nomor Delivery Order (contoh: 2023001234)"
+        >
+        <button class="btn btn-primary" onclick="searchTracking()">
+          🔍 Cari
+        </button>
+      </div>
+
+      <!-- Sample DO Numbers -->
+      <div class="card mb-3">
+        <div class="card-body">
+          <p class="mb-2"><strong>Nomor DO yang bisa dicoba:</strong></p>
+          <div class="d-flex gap-2 flex-wrap">
+            <button class="btn btn-sm btn-outline" onclick="document.getElementById('search-input').value='2023001234'">2023001234</button>
+            <button class="btn btn-sm btn-outline" onclick="document.getElementById('search-input').value='2023005678'">2023005678</button>
+            <button class="btn btn-sm btn-outline" onclick="document.getElementById('search-input').value='2023009012'">2023009012</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tracking Result Container -->
+      <div id="tracking-result">
+        <div class="card">
+          <div class="card-body text-center p-4">
+            <div style="font-size: 4rem; margin-bottom: 1rem;">📦</div>
+            <h3>Cari Tracking Pengiriman</h3>
+            <p class="text-muted">Masukkan nomor Delivery Order untuk melihat status pengiriman</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <p>&copy; 2025 SITTA - Universitas Terbuka</p>
+        </div>
+        <div class="footer-links">
+          <a href="#" class="footer-link">Bantuan</a>
+          <a href="#" class="footer-link">Kebijakan Privasi</a>
+          <a href="#" class="footer-link">Ketentuan Layanan</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../js/data.js"></script>
+  <script src="../js/script.js"></script>
+  <script>
+    // Allow Enter key to search
+    document.getElementById('search-input').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        searchTracking();
+      }
+    });
+  </script>
+</body>
+</html>
